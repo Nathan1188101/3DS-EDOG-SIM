@@ -73,4 +73,4 @@ This produces a `.3dsx` you can open in **Azahar** or run on a homebrewed 3DS th
 
 ## Credits
 
-Early code in `source/` follows the [devkitPro 3DS examples](https://github.com/devkitPro/3ds-examples) while I learn the platform.
+Some code in `source/` and `old/` follows the [devkitPro 3DS examples](https://github.com/devkitPro/3ds-examples) while I learn the platform.
