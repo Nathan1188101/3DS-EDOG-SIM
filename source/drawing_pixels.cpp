@@ -66,11 +66,10 @@ int main() {
     u8* bottomscreen_fb = gfxGetFramebuffer(GFX_BOTTOM, GFX_LEFT, NULL, NULL);
 
     // copy image (byte array) into bottom screen frame buffer
-    memcpy(bottomscreen_fb, brew_bin, brew_bin_size);
+    // memcpy(bottomscreen_fb, brew_bin, brew_bin_size);
 
-    // for (int x = 50; x <= 70; x++)
-    //     for (int y = 50; y <= 70; y++)
-    //         putPixel(bottomscreen_fb, x, y, 255, 0, 0);
+    int posx = 0; 
+    int posy = 0; 
 
     // main loop
     while (aptMainLoop()) {
@@ -83,22 +82,21 @@ int main() {
         if (key_down & KEY_START)
             break; // break to return to homebrew 
 
-        int posx = 0; 
-        int posy = 0; 
-        for (int i = 0; i <= 100; i++) {
-            posx += 1;
-            posy += 1;
-            //for (int x = 50; x <= 70; x++)
-                for (int y = 50; y < 70; y++)
-                    putPixel(bottomscreen_fb, posx, posy, 255, 0, 0);
-        }
+        for (int x = 50; x <= 70; x++)
+            for (int y = 50; y < 70; y++)
+                putPixel(bottomscreen_fb, posx, posy, 255, 0, 0);
+        
+        posx += 1; 
+        posy += 1; 
+        std::cout << "posx: " << posx << std::endl; 
+        std::cout << "posy: " << posy << std::endl; 
 
         // flush and swap framebuffers (cleaning ig?)
         gfxFlushBuffers(); 
         gfxSwapBuffers();
  
         // wait for vblank 
-        gspWaitForVBlank(); 
+        gspWaitForVBlank(); // limits to about 60fps somehow....
 
     }
 
