@@ -71,6 +71,9 @@ int main() {
     int posx = 0; 
     int posy = 0; 
 
+    int posx2 = 319;
+    int posy2 = 0; 
+
     // main loop
     while (aptMainLoop()) {
 
@@ -82,12 +85,14 @@ int main() {
         if (key_down & KEY_START)
             break; // break to return to homebrew 
 
-        for (int x = 50; x <= 70; x++)
-            for (int y = 50; y < 70; y++)
-                putPixel(bottomscreen_fb, posx, posy, 255, 0, 0);
+        //for (int y = 50; y < 70; y++)
+        putPixel(bottomscreen_fb, posx, posy, 255, 0, 0);
+        putPixel(bottomscreen_fb, posx2, posy2, 0, 255, 0);
         
         posx += 1; 
         posy += 1; 
+        posx2 -= 1; 
+        posy2 += 1; 
         std::cout << "posx: " << posx << std::endl; 
         std::cout << "posy: " << posy << std::endl; 
 
