@@ -1,0 +1,13 @@
+#pragma once
+#include <3ds.h>
+
+class Square {
+    public:
+        // u8* = pointer to the fb (address where the fb starts). And this tells us that each item at the address is one byte (8bits)
+        void makeSquare(u8* fb, int posx, int posy);
+        void putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b); 
+
+    private: 
+        int width = 20; 
+        int height = 20; 
+};

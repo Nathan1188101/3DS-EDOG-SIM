@@ -37,11 +37,16 @@ static void putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b) { // static = priva
     formula break down: 
         x * 240 = skip past x amount of full columns. (a column is made up of 240 pixels)
         239 - y = position within the column
-    
+        * 3     = gives us the index of the pixel's first byte.
+
+        the first two parts of the formula give us the pxiel number, the last part gives us the location in the byte array (index). 
     
         */
 
-    int i = (x * 240 + (239 - y)) * 3; // the pixel?
+    int i = (x * 240 + (239 - y)) * 3; // the pixel 
+
+    // don't draw pixel if outside screen bounds
+    if (x < 0 || x > 319 || y < 0 || y > 239) return;
 
     fb[i]       = b; 
     fb[i + 1]   = g;
