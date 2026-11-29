@@ -49,6 +49,12 @@ static void putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b) { // static = priva
 
 }
 
+static void square(u8* fb, int height, int width) {
+    for(int x = 50; x <= 70; x++)
+        for (int y = 50; y < 70; y++)
+            putPixel(fb, x, y, 255, 0, 0);
+}
+
 int main() {
 
     gfxInitDefault();
@@ -70,31 +76,43 @@ int main() {
 
     int posx = 0; 
     int posy = 0; 
-
-    int posx2 = 319;
-    int posy2 = 0; 
+    int flag = false; 
 
     // main loop
     while (aptMainLoop()) {
 
         // scan all inputs, should be done once each frame 
         hidScanInput(); 
-
         u32 key_down = hidKeysDown(); 
-
         if (key_down & KEY_START)
             break; // break to return to homebrew 
 
-        //for (int y = 50; y < 70; y++)
-        putPixel(bottomscreen_fb, posx, posy, 255, 0, 0);
-        putPixel(bottomscreen_fb, posx2, posy2, 0, 255, 0);
+        /*
+        *   Pattern: 
+        *       clear, update position, draw, then present. 
+        */
+        memcpy(bottomscreen_fb, brew_bin, brew_bin_size);
+
+        // move one pixel 
+        putPixel(bottomscreen_fb, posx, 20, 255, 0, 0);
+        if (posx > 319) { 
+            flag = true;            
+        }
+
+        if (flag) {
+            posx -= 1; 
+        }
+
+        if (posx < 0) {
+            flag = false; 
+        }
+
+        if (!flag) {
+            posx += 1; 
+        }
         
-        posx += 1; 
-        posy += 1; 
-        posx2 -= 1; 
-        posy2 += 1; 
-        std::cout << "posx: " << posx << std::endl; 
-        std::cout << "posy: " << posy << std::endl; 
+        //square(bottomscreen_fb, 50, 50); 
+
 
         // flush and swap framebuffers (cleaning ig?)
         gfxFlushBuffers(); 
