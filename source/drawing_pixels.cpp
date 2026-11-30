@@ -22,8 +22,8 @@ int main() {
     int posx = 0; 
     int posy = 0; 
 
-    int playerPosX = 40; 
-    int playerPosY = 40; 
+    //int playerPosX = 40; 
+    //int playerPosY = 40; 
 
     Square square; 
     Player player; 
@@ -42,13 +42,11 @@ int main() {
         square.makeSquare(bottomscreen_fb, posx, posy); 
         square.edgeDetectionX(posx);
 
-        player.drawPlayer(bottomscreen_fb, playerPosX, playerPosY); 
 
         u32 key_held = hidKeysHeld();
-        if (key_held & KEY_CPAD_LEFT) playerPosX -= 2; 
-        if (key_held & KEY_CPAD_RIGHT) playerPosX += 2; 
-        if (key_held & KEY_CPAD_DOWN) playerPosY += 2; 
-        if (key_held & KEY_CPAD_UP) playerPosY -= 2; 
+        player.playerControl(key_held); 
+        player.edgeDetection(); 
+        player.drawPlayer(bottomscreen_fb); 
 
 
         if (square.getFlag() == true) {
@@ -58,8 +56,6 @@ int main() {
         if (square.getFlag() == false) {
             posx += 1; 
         }
-
-        std::cout << "pixel x position: " << posx << std::endl; 
 
         // flush and swap framebuffers (cleaning ig?)
         gfxFlushBuffers(); 
