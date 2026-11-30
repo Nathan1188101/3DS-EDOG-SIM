@@ -3,20 +3,9 @@
 #include <string.h>
 #include <3ds.h> 
 #include "square.h"
+#include "player.h"
 
 #include "brew_bin.h"
-
-static void putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b) { // static = private to this file
-
-    if (x < 0 || x > 319 || y < 0 || y > 239) return;
-
-    int i = (x * 240 + (239 - y)) * 3;
-
-    fb[i]       = b; 
-    fb[i + 1]   = g;
-    fb[i + 2]   = r;  
-
-}
 
 int main() {
 
@@ -32,9 +21,12 @@ int main() {
 
     int posx = 0; 
     int posy = 0; 
-    int flag = false; 
+
+    int playerPosX = 40; 
+    int playerPosY = 40; 
 
     Square square; 
+    Player player; 
 
     // main loop
     while (aptMainLoop()) {
@@ -47,28 +39,26 @@ int main() {
 
         memcpy(bottomscreen_fb, brew_bin, brew_bin_size); // (dest, src, n) => copy n bytes from address src to dest
 
-        // move one pixel 
-        putPixel(bottomscreen_fb, posx, 20, 255, 0, 0);
-        putPixel(bottomscreen_fb, posx, 21, 0, 255, 0);
-        putPixel(bottomscreen_fb, posx, 22, 0, 0, 255);
-
         square.makeSquare(bottomscreen_fb, posx, posy); 
+        square.edgeDetectionX(posx);
 
-        if (posx > 319) { 
-            flag = true;            
-        }
+        player.drawPlayer(bottomscreen_fb, playerPosX, playerPosY); 
 
-        if (flag) {
+        u32 key_held = hidKeysHeld();
+        if (key_held & KEY_CPAD_LEFT) playerPosX -= 2; 
+        if (key_held & KEY_CPAD_RIGHT) playerPosX += 2; 
+        if (key_held & KEY_CPAD_DOWN) playerPosY += 2; 
+        if (key_held & KEY_CPAD_UP) playerPosY -= 2; 
+
+
+        if (square.getFlag() == true) {
             posx -= 1; 
         }
 
-        if (posx < 0) {
-            flag = false; 
-        }
-
-        if (!flag) {
+        if (square.getFlag() == false) {
             posx += 1; 
         }
+
         std::cout << "pixel x position: " << posx << std::endl; 
 
         // flush and swap framebuffers (cleaning ig?)
