@@ -4,6 +4,7 @@
 #include <3ds.h> 
 #include "square.h"
 #include "player.h"
+#include <array> 
 
 #include "brew_bin.h"
 
@@ -19,12 +20,6 @@ int main() {
     // get bottom screen's frame buffer 
     u8* bottomscreen_fb = gfxGetFramebuffer(GFX_BOTTOM, GFX_LEFT, NULL, NULL);
 
-    int posx = 0; 
-    int posy = 0; 
-
-    //int playerPosX = 40; 
-    //int playerPosY = 40; 
-
     Square square; 
     Player player; 
 
@@ -39,8 +34,9 @@ int main() {
 
         memcpy(bottomscreen_fb, brew_bin, brew_bin_size); // (dest, src, n) => copy n bytes from address src to dest
 
-        square.makeSquare(bottomscreen_fb, posx, posy); 
-        square.edgeDetectionX(posx);
+        square.drawSquare(bottomscreen_fb); 
+        square.edgeDetection();
+        square.moveSquare(); 
 
 
         u32 key_held = hidKeysHeld();
@@ -48,14 +44,15 @@ int main() {
         player.edgeDetection(); 
         player.drawPlayer(bottomscreen_fb); 
 
+        int squarex = square.getSquarePosX(); 
+        int squarey = square.getSquarePosY(); 
+        int playerx = player.getPlayerPosX(); 
+        int playery = player.getPlayerPosY(); 
 
-        if (square.getFlag() == true) {
-            posx -= 1; 
-        }
+        std::array<int, 2> square_pos = {squarex, squarey}; 
+        std::array<int, 2> player_pos = {playerx, playery}; 
 
-        if (square.getFlag() == false) {
-            posx += 1; 
-        }
+        if (square_pos[0] == player_pos[0] && square_pos[1] == player_pos[1]) std::cout << "Game Over" << std::endl; 
 
         // flush and swap framebuffers (cleaning ig?)
         gfxFlushBuffers(); 

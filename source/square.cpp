@@ -1,10 +1,11 @@
 #include "square.h"
+#include <iostream> 
  
 /// @brief figure out how to get geometric center of square 
 /// @param fb 
 /// @param posx 
 /// @param posy 
-void Square::makeSquare(u8* fb, int posx, int posy) {
+void Square::drawSquare(u8* fb) {
 
     for(int x = posx; x < posx + width; x++)
         for (int y = posy; y < posy + height; y++)
@@ -24,16 +25,51 @@ void Square::putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b) {
 
 }
 
-void Square::edgeDetectionX(int posx) {
-    if (posx > 319 || posx + width > 319) {
+void Square::edgeDetection() {
+
+    if (posx + width > 319) {
+        posx = 320 - width;
         flag = true; 
     }
-
+         
     if (posx < 0) {
-       flag = false; 
+      posx = 0;  
+      flag = false; 
+    }  
+
+    if (posy < 0) {
+      posy = 0;
+      flag = false;    
+    } 
+
+    if (posy + height > 239) {
+        posy = 240 - height; 
+        flag = true; 
+    } 
+
+}
+
+void Square::moveSquare() {
+    if (flag == true) {
+        posx -= 1; 
+        posy -= 1; 
     }
+
+    if (flag == false) {
+        posx += 1; 
+        posy += 1; 
+    }
+
 }
 
 bool Square::getFlag() {
     return flag; 
+}
+
+int Square::getSquarePosX() {
+    return posx; 
+}
+
+int Square::getSquarePosY() {
+    return posy; 
 }

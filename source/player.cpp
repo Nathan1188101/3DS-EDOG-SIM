@@ -37,3 +37,11 @@ void Player::edgeDetection() {
     if (playerPosY + height > 239) playerPosY = 240 - height; 
 
 }
+
+int Player::getPlayerPosX() {
+    return playerPosX; 
+}
+
+int Player::getPlayerPosY() {
+    return playerPosY; 
+}

@@ -7,6 +7,8 @@ class Player {
         void putPixel(u8* fb, int x, int y, u8 r, u8 g, u8 b);
         void playerControl(u32 key_held); 
         void edgeDetection();
+        int getPlayerPosX(); 
+        int getPlayerPosY(); 
 
     private: 
         int height = 30; 
